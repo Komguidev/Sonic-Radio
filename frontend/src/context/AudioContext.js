@@ -63,25 +63,37 @@ export const AudioProvider = ({ children }) => {
   };
 
   const playStation = async (station) => {
-    if (!station || !station.url_resolved) return;
+    if (!station) return;
+    
+    const streamUrl = station.url_resolved || station.url;
+    if (!streamUrl) {
+      console.error('No stream URL available for station:', station);
+      return;
+    }
 
     try {
       if (audioRef.current) {
         audioRef.current.pause();
-        audioRef.current.src = station.url_resolved;
+        audioRef.current.src = streamUrl;
         audioRef.current.load();
-        await audioRef.current.play();
-        setCurrentStation(station);
-        setIsPlaying(true);
+        
+        try {
+          await audioRef.current.play();
+          setCurrentStation(station);
+          setIsPlaying(true);
 
-        await axios.post(`${API}/history`, {
-          stationuuid: station.stationuuid,
-          name: station.name,
-          url: station.url_resolved,
-          favicon: station.favicon || null,
-          country: station.country || null,
-          tags: station.tags || null
-        });
+          await axios.post(`${API}/history`, {
+            stationuuid: station.stationuuid,
+            name: station.name,
+            url: streamUrl,
+            favicon: station.favicon || null,
+            country: station.country || null,
+            tags: station.tags || null
+          });
+        } catch (playError) {
+          console.error('Failed to play audio:', playError);
+          setIsPlaying(false);
+        }
       }
     } catch (error) {
       console.error('Failed to play station:', error);
