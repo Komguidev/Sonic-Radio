@@ -86,22 +86,20 @@ async def root():
 async def search_stations(name: Optional[str] = None, country: Optional[str] = None, 
                          tag: Optional[str] = None, limit: int = 50):
     try:
-        async with aiohttp.ClientSession() as session:
-            params = {"limit": limit, "order": "votes", "reverse": "true"}
-            if name:
-                params["name"] = name
-            if country:
-                params["country"] = country
-            if tag:
-                params["tag"] = tag
-            
-            async with session.get(f"{RADIO_BROWSER_API}/stations/search", params=params) as resp:
-                if resp.status == 200:
-                    stations = await resp.json()
-                    return stations
-                else:
-                    raise HTTPException(status_code=resp.status, detail="Failed to fetch stations")
+        params = {"limit": limit, "order": "votes", "reverse": "true"}
+        if name:
+            params["name"] = name
+        if country:
+            params["country"] = country
+        if tag:
+            params["tag"] = tag
+        
+        stations = await fetch_from_radio_browser("/stations/search", params)
+        return stations
+    except HTTPException:
+        raise
     except Exception as e:
+        logger.error(f"Search stations error: {str(e)}")
         raise HTTPException(status_code=500, detail=str(e))
 
 @api_router.get("/stations/popular")
