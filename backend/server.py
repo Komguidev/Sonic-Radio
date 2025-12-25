@@ -21,7 +21,24 @@ db = client[os.environ['DB_NAME']]
 app = FastAPI()
 api_router = APIRouter(prefix="/api")
 
-RADIO_BROWSER_API = "https://de1.api.radio-browser.info/json"
+RADIO_BROWSER_APIS = [
+    "https://de1.api.radio-browser.info/json",
+    "https://fr1.api.radio-browser.info/json",
+    "https://nl1.api.radio-browser.info/json"
+]
+
+async def fetch_from_radio_browser(endpoint, params=None):
+    """Try multiple Radio Browser API servers with fallback"""
+    for api_url in RADIO_BROWSER_APIS:
+        try:
+            async with aiohttp.ClientSession(timeout=aiohttp.ClientTimeout(total=10)) as session:
+                async with session.get(f"{api_url}{endpoint}", params=params) as resp:
+                    if resp.status == 200:
+                        return await resp.json()
+        except Exception as e:
+            logger.warning(f"Failed to fetch from {api_url}: {str(e)}")
+            continue
+    raise HTTPException(status_code=503, detail="All Radio Browser API servers unavailable")
 
 class FavoriteStation(BaseModel):
     model_config = ConfigDict(extra="ignore")
