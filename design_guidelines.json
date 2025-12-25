@@ -1,0 +1,161 @@
+{
+  "design_system": {
+    "identity": {
+      "name": "SonicMap",
+      "archetype": "Electric & Neon",
+      "vibe": "Global, Connected, High-Energy, Dark Mode",
+      "core_philosophy": "The Control Room for the World's Sound"
+    },
+    "typography": {
+      "headings": {
+        "font_family": "Syne, sans-serif",
+        "weights": ["700", "800"],
+        "usage": "All section titles, hero text, station names",
+        "import_url": "https://fonts.googleapis.com/css2?family=Syne:wght@400..800&family=Manrope:wght@300..800&display=swap"
+      },
+      "body": {
+        "font_family": "Manrope, sans-serif",
+        "weights": ["400", "500", "600"],
+        "usage": "UI elements, metadata, descriptions"
+      },
+      "mono": {
+        "font_family": "JetBrains Mono, monospace",
+        "usage": "Bitrates, technical stats, time"
+      }
+    },
+    "colors": {
+      "palette": {
+        "background": {
+          "default": "#050505",
+          "paper": "#0a0a0a",
+          "subtle": "#121212"
+        },
+        "primary": {
+          "default": "#ccff00",
+          "foreground": "#000000",
+          "hover": "#b3e600"
+        },
+        "secondary": {
+          "default": "#7000ff",
+          "foreground": "#ffffff",
+          "hover": "#5a00cc"
+        },
+        "accent": {
+          "cyan": "#00ffff",
+          "hot_pink": "#ff0099"
+        },
+        "text": {
+          "primary": "#ededed",
+          "secondary": "#a1a1aa",
+          "muted": "#52525b"
+        },
+        "border": {
+          "default": "#27272a",
+          "active": "#ccff00"
+        }
+      },
+      "gradients": {
+        "hero": "linear-gradient(135deg, #050505 0%, #1a0524 100%)",
+        "glass": "linear-gradient(180deg, rgba(255,255,255,0.05) 0%, rgba(255,255,255,0.02) 100%)"
+      }
+    },
+    "visual_enhancers": {
+      "glassmorphism": {
+        "backdrop_filter": "blur(16px)",
+        "background": "rgba(10, 10, 10, 0.7)",
+        "border": "1px solid rgba(255, 255, 255, 0.08)"
+      },
+      "shadows": {
+        "glow_primary": "0 0 20px rgba(204, 255, 0, 0.2)",
+        "glow_text": "0 0 10px rgba(204, 255, 0, 0.5)"
+      },
+      "textures": {
+        "noise": "url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0IiBoZWlnaHQ9IjQiPgo8cmVjdCB3aWR0aD0iNCIgaGVpZ2h0PSI0IiBmaWxsPSIjMDUwNTA1Ii8+CjxyZWN0IHdpZHRoPSIxIiBoZWlnaHQ9IjEiIGZpbGw9InJnYmEoMjU1LDI1NSwyNTUsMC4wNSkiLz4KPC9zdmc+')"
+      },
+      "borders": {
+        "radius": {
+          "sm": "4px",
+          "md": "8px",
+          "lg": "16px",
+          "full": "9999px"
+        }
+      }
+    },
+    "layout": {
+      "grid_system": {
+        "bento": "grid grid-cols-1 md:grid-cols-8 lg:grid-cols-12 gap-4",
+        "card_span": {
+          "hero": "col-span-full md:col-span-8 lg:col-span-8 row-span-2",
+          "standard": "col-span-full md:col-span-4 lg:col-span-4",
+          "tall": "col-span-full md:col-span-4 lg:col-span-3 row-span-2"
+        }
+      },
+      "spacing": {
+        "container_padding": "p-4 md:p-8 lg:p-12",
+        "section_gap": "gap-8 md:gap-12"
+      }
+    },
+    "components": {
+      "buttons": {
+        "primary": "bg-[#ccff00] text-black font-bold hover:bg-[#b3e600] rounded-full px-8 py-3 transition-transform hover:scale-105 active:scale-95 shadow-[0_0_20px_rgba(204,255,0,0.3)]",
+        "ghost": "bg-transparent text-white hover:bg-white/10 rounded-full px-6 py-2"
+      },
+      "cards": {
+        "station": "group relative overflow-hidden bg-[#0a0a0a] border border-white/5 hover:border-[#ccff00]/50 transition-all duration-300 rounded-xl p-6 hover:shadow-[0_0_30px_rgba(204,255,0,0.1)]",
+        "glass": "backdrop-blur-xl bg-black/40 border border-white/10 rounded-2xl"
+      },
+      "inputs": {
+        "search": "bg-[#121212] border-none text-white placeholder:text-white/30 rounded-full px-6 py-4 focus:ring-2 focus:ring-[#ccff00] w-full"
+      }
+    },
+    "motion": {
+      "transitions": {
+        "default": "transition-all duration-300 ease-out",
+        "slow": "transition-all duration-700 ease-[0.22, 1, 0.36, 1]"
+      },
+      "animations": {
+        "fade_in": "animate-in fade-in duration-500",
+        "slide_up": "animate-in slide-in-from-bottom-4 duration-500",
+        "pulse_glow": "animate-pulse"
+      }
+    },
+    "media": {
+      "image_urls": {
+        "hero_bg": "https://images.unsplash.com/photo-1581032091114-48586dc7c6b0?crop=entropy&cs=srgb&fm=jpg&q=85",
+        "logo_icon": "https://images.unsplash.com/photo-1672397815507-c995d94db4f1?crop=entropy&cs=srgb&fm=jpg&q=85",
+        "live_crowd": "https://images.unsplash.com/photo-1762503673365-2de429eeb667?crop=entropy&cs=srgb&fm=jpg&q=85",
+        "placeholders": [
+          "https://images.unsplash.com/photo-1724158946072-4fb9ff5dc799?crop=entropy&cs=srgb&fm=jpg&q=85",
+          "https://images.unsplash.com/photo-1723207197293-34000bddd70b?crop=entropy&cs=srgb&fm=jpg&q=85",
+          "https://images.unsplash.com/flagged/photo-1563882687336-e805b849c136?crop=entropy&cs=srgb&fm=jpg&q=85"
+        ]
+      }
+    },
+    "accessibility": {
+      "rules": [
+        "Ensure 4.5:1 contrast ratio for text.",
+        "Use aria-labels for all icon-only buttons (play, pause, next).",
+        "Focus states must be visible (use ring-2 ring-[#ccff00]).",
+        "Support keyboard navigation for the player."
+      ]
+    },
+    "instructions_to_main_agent": [
+      "1. SETUP: Install 'lucide-react' for icons. Add the Google Fonts import to index.css immediately.",
+      "2. CLEANUP: Remove all default App.css styles. Reset body margin to 0.",
+      "3. LAYOUT: Create a 'Layout' component that includes the Sidebar (left), Main Content (center), and Player (fixed bottom).",
+      "4. PLAYER: The player must be persistent. Use a Context Provider (AudioContext) to manage state globally.",
+      "5. API: Use 'https://de1.api.radio-browser.info/json/stations/search' for fetching data. Handle loading states gracefully with skeletons.",
+      "6. VIBE: Apply the 'noise' texture to the body background. Use the 'Syne' font for all headers.",
+      "7. COMPONENTS: Use Shadcn components but override their styles using the 'visual_enhancers' rules (glassmorphism, borders).",
+      "8. IMAGES: Use the provided image URLs. Do not use placeholders like 'via.placeholder.com'.",
+      "9. TESTING: Add data-testid to all interactive elements (e.g., 'play-button', 'station-card-1')."
+    ],
+    "universal_guidelines": [
+      "Do not use gradients for text unless it's a very large hero title.",
+      "Avoid 'Inter' font. Use 'Manrope' for body.",
+      "Use 'sonner' for toast notifications.",
+      "Ensure the app is responsive. The sidebar should become a bottom nav or hamburger menu on mobile.",
+      "Use 'framer-motion' for page transitions if possible."
+    ]
+  }
+}
