@@ -116,15 +116,13 @@ async def get_popular_stations(limit: int = 50):
 @api_router.get("/countries")
 async def get_countries():
     try:
-        async with aiohttp.ClientSession() as session:
-            async with session.get(f"{RADIO_BROWSER_API}/countries") as resp:
-                if resp.status == 200:
-                    countries = await resp.json()
-                    return sorted([c for c in countries if c.get('stationcount', 0) > 0], 
-                                key=lambda x: x.get('stationcount', 0), reverse=True)[:100]
-                else:
-                    raise HTTPException(status_code=resp.status, detail="Failed to fetch countries")
+        countries = await fetch_from_radio_browser("/countries")
+        return sorted([c for c in countries if c.get('stationcount', 0) > 0], 
+                    key=lambda x: x.get('stationcount', 0), reverse=True)[:100]
+    except HTTPException:
+        raise
     except Exception as e:
+        logger.error(f"Get countries error: {str(e)}")
         raise HTTPException(status_code=500, detail=str(e))
 
 @api_router.get("/tags")
